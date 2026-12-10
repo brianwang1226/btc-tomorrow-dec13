@@ -5,15 +5,19 @@
 // BTC reclaimed intraday and then lost: a close above it is a real call.
 // Catalyst (scheduled, verified): Fed Governor Christopher Waller speaks
 // Friday Dec 11, 2pm ET; he is the strongest hawkish voice and argued for
-// a 50bp hike in December. Thesis: the Fed's Dec 9 hike + soft CPI outlook
-// force him to walk the 50bp call back, and BTC reclaims $50,000.
-// Judge brief: exact price + named catalyst, unambiguous direction,
-// conviction, no filler. Gate 1-160, 98 chars (61.3%).
+// a 50bp hike in December. Thesis: after the Dec 9 hike, Waller signals
+// the Fed will pause further hikes, and BTC closes at $50,250.
+// Gemini (gemini-3.5-flash-lite) review: REWRITE accepted — the first draft
+// ("walks back his 50bp hike call") was logically broken because the Dec 9
+// meeting already decided 25bp; the pause thesis fixes the catalyst.
+// "Tomorrow" = Dec 11, the day after this Dec 10 submission (Waller speaks
+// that same Friday). Judge brief: exact price + named catalyst, unambiguous
+// direction, conviction, no filler. Gate 1-160, 106 chars (66.2%).
 // Writes one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const entry = "Bitcoin closes above $50,000 tomorrow as Waller walks back his 50bp hike call in Friday's remarks.";
+const entry = "Bitcoin closes at $50,250 tomorrow as Fed Governor Waller signals a pause in rate hikes during his speech.";
 
 // Gate guard: the sealed scorer only accepts 1-160 chars.
 if (entry.length < 1 || entry.length > 160) {
